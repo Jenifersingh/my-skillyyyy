@@ -1,3 +1,3 @@
 interface:
   display_name: "pr-fixxyyy"
-  short_description: "Fix pull request comments one at a time"
+  short_description: "Review related PR comments together with examples"
