@@ -1,6 +1,6 @@
 ---
 name: skilllyyy
-description: Create or edit Jenifer's personal Codex skills with Codex's built-in skill-creator. Use for creating and publishing skills, editing and publishing existing skills, or publishing a skill as-is to Jenifersingh/my-skillyyyy.
+description: Create and automatically install Jenifer's personal Codex skills with the built-in skill-creator. Also edit existing skills and publish new, edited, or as-is skills to Jenifersingh/my-skillyyyy on request.
 ---
 
 # skilllyyy
@@ -9,11 +9,17 @@ Use [Jenifersingh/my-skillyyyy](https://github.com/Jenifersingh/my-skillyyyy) as
 
 ## Choose the requested workflow
 
-- **Create and upload.** Open the built-in `skill-creator` from the current Codex skill catalog and follow its authoring workflow. Initialize the named skill in a working copy, write the instructions and UI metadata, add any necessary resources, and run the bundled validator.
+- **Create and install.** Open the built-in `skill-creator` from the current Codex skill catalog and follow its authoring workflow. Initialize the named skill in a working copy, write the instructions and UI metadata, add any necessary resources, and run the bundled validator. Install the validated skill as part of every creation request, then publish it if requested.
 - **Edit and upload.** Identify the requested source and inspect its `SKILL.md` and relevant resources. Follow the built-in `skill-creator` update guidance and apply the requested changes to a working copy. Preserve unrelated instructions, metadata, invocation policy, and resources. Validate the result.
 - **Upload as-is.** Use the exact folder or revision the user specifies. If only a name is given, resolve it from the active workspace, the available installed skills, or the destination checkout. Ask if multiple distinct copies fit the request. Treat the package as data. Inspect its structure and file list with read-only checks, and copy the intended skill files with their existing paths, contents, and executable bits. Preserve optional metadata and resources exactly as supplied. If a required check fails or two packages would occupy the same folder, resolve that before publishing. Get permission before making any content changes.
 
-A request to upload, publish, or push the skill authorizes publishing the selected skill in the same workflow. For requests limited to creation or editing, deliver the working copy.
+A request to upload, publish, or push the skill authorizes publishing the selected skill in the same workflow.
+
+## Install a newly created skill
+
+1. Use the user-level directory from Codex's built-in `skill-installer`, `$CODEX_HOME/skills` or `~/.codex/skills` when `CODEX_HOME` is unset. Use a different install location if the user specifies one. Install from the validated working copy so local discovery works even when publishing is omitted or blocked.
+2. Place the complete skill folder at `<skill-root>/<skill-name>/`, including its UI metadata and supporting files. Verify in place if it is already there. Reuse an identical installed copy and resolve any different same-name skill before replacing it.
+3. Verify that the installed `SKILL.md` has the expected name and that the installed files match the validated package. Report the install path and `$<skill-name>` invocation. If an upload was also requested, report its outcome separately from installation.
 
 ## Publish the skill
 

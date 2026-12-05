@@ -1,4 +1,4 @@
 interface:
   display_name: "skilllyyy"
-  short_description: "Create, edit, and upload personal Codex skills"
-  default_prompt: "Use $skilllyyy to create a skill and upload it to my-skillyyyy."
+  short_description: "Create, install, edit, and publish personal Codex skills"
+  default_prompt: "Use $skilllyyy to create and install a skill, then upload it to my-skillyyyy."
