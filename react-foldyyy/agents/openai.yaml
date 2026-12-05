@@ -1,0 +1,4 @@
+interface:
+  display_name: "React foldyyy"
+  short_description: "Keep React pages and feature sections modular"
+  default_prompt: "Use $react-foldyyy to build this React feature with separate JSX and CSS files."

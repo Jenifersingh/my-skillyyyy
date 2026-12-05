@@ -1,0 +1,4 @@
+interface:
+  display_name: "My Wayyy"
+  short_description: "Explain code through concrete input-to-output steps"
+  default_prompt: "Use $my-wayyy to explain this step by step, following the input, processing, and output."

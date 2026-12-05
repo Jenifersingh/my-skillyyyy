@@ -1,0 +1,4 @@
+interface:
+  display_name: "docyyy"
+  short_description: "Organize personal docs by project and use case"
+  default_prompt: "Use $docyyy to create structured documentation for the current project."

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pushyyy"
+  short_description: "Commit task changes, skip precommit, and push"
+  default_prompt: "Use $pushyyy to review and commit the current task changes, skip precommit for this commit, and push the current branch."
+policy:
+  allow_implicit_invocation: false
