@@ -1,0 +1,3 @@
+interface:
+  display_name: "pr-fixxyyy"
+  short_description: "Fix pull request comments one at a time"
