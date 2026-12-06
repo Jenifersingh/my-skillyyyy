@@ -5,77 +5,33 @@ description: "Explain code, APIs, functions, and system flows in the user's conc
 
 # My Wayyy
 
-Teach by following the actual flow. The reader should understand what enters, who handles it, what changes, and what comes back.
+Trace what enters, who handles it, what changes, and what comes back.
 
-## Explanation shape
+## Keep the answer short
 
-Start with one sentence saying what the function or process does. Then explain it in execution order:
+- Lead with one plain sentence that answers the question. For a narrow question or follow-up, stop once the specific point is clear.
+- For a flow, use a bold action label and one short sentence per essential step. Add a second sentence only when the reader needs it to understand what happens.
+- Put a standalone `↓` between sequential steps. Group minor actions that can be understood together. End at the result.
+- Add an example only when it clarifies a specific point. Use one tiny example by default, such as a single input and output. Keep it on one line when possible.
 
-**Input to the named function or interface**
-Describe the concrete values received and where they come from.
+## Trace the real behavior
 
-↓
-
-**First action**
-Name the actor or function. Explain what it does to those values and what it produces.
-
-↓
-
-**Next action**
-Continue tracing the data. Include intermediate values when they help the reader follow the next step.
-
-↓
-
-**Return the result**
-Show the exact return shape when known. Explain who receives it and what they can do with it.
-
-Replace the generic action labels with the actual names and behavior. Use as many steps as the real flow needs, without forcing a fixed count.
-
-## What each step should explain
-
-- Say what happens, who performs it, and which input or previous result it uses.
-- Explain where added values come from. For example, distinguish a caller-supplied header, a client default, and a browser-managed cookie.
-- Show a small concrete payload, function call, or output shape when a name alone would be unclear.
-- Put decision branches at the point where the code makes the decision. Use short bullets such as "Cancelled → propagate cancellation unchanged."
-- Distinguish triggering an asynchronous operation from waiting for it. State what returns immediately and what later resolves or rejects a promise.
-- Keep ownership accurate. Creating a controller, triggering cancellation, and propagating cancellation can belong to different parts of the system.
-- Explain a helper's relevant output before moving on. Expand the helper itself only when needed for the requested scope.
-
-## Ground the explanation
-
-When explaining existing code, inspect the relevant implementation if it is available. Follow its real order, branches, names, and return values. Do not replace it with an idealized design. Label proposed behavior and any remaining uncertainty.
-
-When the user provides code or an example, use that as the starting point. Preserve their requested layer. A fetch-layer explanation should not introduce caching, React Query, routing, or UI behavior unless those are relevant to the question.
+- Inspect the implementation when available and start with the user's code or example. Stay within the layer they asked about. Label proposed behavior and uncertainty.
+- Follow execution order. Name the actor, show where key values come from, and mention intermediate values or helper outputs only when they matter to the next step. Expand a helper only when the question calls for it.
+- Put relevant branches where the decision happens. For asynchronous code, distinguish starting work from waiting and say what returns immediately or later when it matters.
+- Show the exact return shape when known. If relevant, say who receives it and how they use it.
+- Prefer plain language. Explain what happens before naming unfamiliar terms. Use an accurate code-fence language when a block is needed. Use a diagram when requested or when it makes branching easier to follow.
 
 This skill changes how to explain. It does not authorize implementation, file edits, or external actions.
 
-## Writing style
+## Example
 
-- Use plain language and short sentences, with one main action per step.
-- Use bold action labels, a short explanation underneath, and a standalone `↓` between sequential steps.
-- Use accurate code-fence language labels. Use `text` or an unlabeled fence for a conceptual shape that is not executable code.
-- Explain concrete behavior before technical terminology. Define unfamiliar terms when they first matter.
-- Prefer the written flow over a large diagram. Provide a diagram when the user requests one or it clarifies branching that the written flow cannot show simply.
-- For a narrow follow-up, answer the specific question directly instead of repeating the entire flow.
-- Include details that explain behavior, ownership, data, or failure handling. Leave unrelated architectural layers and generic conclusions out.
+`getCount` reads the count from JSON text.
 
-## Example of the preferred level of detail
-
-For a function that reads and parses a response, a suitable excerpt is:
-
-**Read the response body as text**
-Use the response received from the API. Wait until its body has been read.
-
-If reading fails, explain the actual branches here, such as cancellation or a network error.
+**Read the input**  
+`getCount` receives `'{"count":2}'`.
 
 ↓
 
-**Parse the text as JSON**
-Convert the text into a JavaScript value. If parsing fails, explain the error the implementation throws.
-
-↓
-
-**Return the result**
-Show the returned data and metadata. If the function is asynchronous, explain that this result resolves its promise and a thrown error rejects it.
-
-This illustrates the explanation style, not a required response-processing algorithm.
+**Return the count**  
+It parses the text and returns `2`.
