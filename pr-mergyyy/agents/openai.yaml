@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain PR Merge Conflicts"
+  short_description: "Explain merge conflicts and recommend a resolution"
+  default_prompt: "Use $pr-mergyyy to explain what changed in this PR conflict and recommend a resolution."
